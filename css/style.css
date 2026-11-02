@@ -2512,10 +2512,10 @@ textarea.form-control {
 
 
 /* ==========================================================================
-   SENIOR FULLSTACK OVERRIDES — TRANSPARENT 80PX NAVBAR & SPEC ENFORCEMENT
+   SENIOR FULLSTACK OVERRIDES — NAVBAR SPEC & HOME VS INNER PAGES
    ========================================================================== */
 
-/* ---------- TRANSPARENT 80PX OVERLAY HEADER ---------- */
+/* ---------- BASE 80PX NAVBAR LAYOUT ---------- */
 .site-header {
   position: absolute;
   top: 0;
@@ -2524,18 +2524,7 @@ textarea.form-control {
   height: 80px;
   min-height: 80px;
   z-index: 1000;
-  background: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.site-header.is-scrolled {
-  position: fixed;
-  background: rgba(10, 13, 16, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
 
 .header-inner {
@@ -2564,15 +2553,9 @@ textarea.form-control {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2px;
-  color: #FFFFFF;
   position: relative;
   padding: 0.5rem 0;
   transition: color var(--transition-fast);
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--red);
 }
 
 .nav-link::after {
@@ -2591,6 +2574,13 @@ textarea.form-control {
   width: 100%;
 }
 
+.nav-dropdown-toggle svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  transition: transform var(--transition-fast), stroke var(--transition-fast);
+}
+
 .header-cta {
   display: flex;
   align-items: center;
@@ -2606,6 +2596,114 @@ textarea.form-control {
 
 .header-call-btn {
   display: none;
+}
+
+/* ---------- 1. HOME PAGE HEADER (Transparent Overlay on Dark Hero Slider) ---------- */
+body.page-home .site-header,
+.site-header.header-transparent {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.page-home .site-header.is-scrolled,
+.site-header.header-transparent.is-scrolled {
+  position: fixed;
+  background: rgba(10, 13, 16, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+body.page-home .nav-link,
+.site-header.header-transparent .nav-link {
+  color: #FFFFFF;
+}
+
+body.page-home .nav-link:hover,
+body.page-home .nav-link.active,
+.site-header.header-transparent .nav-link:hover,
+.site-header.header-transparent .nav-link.active {
+  color: var(--red);
+}
+
+body.page-home .nav-dropdown-toggle svg,
+.site-header.header-transparent .nav-dropdown-toggle svg {
+  stroke: #FFFFFF;
+}
+
+body.page-home .nav-dropdown:hover .nav-dropdown-toggle svg,
+body.page-home .nav-dropdown-toggle:hover svg,
+body.page-home .nav-link.active svg,
+.site-header.header-transparent .nav-dropdown:hover .nav-dropdown-toggle svg,
+.site-header.header-transparent .nav-dropdown-toggle:hover svg,
+.site-header.header-transparent .nav-link.active svg {
+  stroke: var(--red);
+}
+
+/* ---------- 2. OTHER PAGES / INNER PAGES (Crisp Light Navbar) ---------- */
+body.page-inner .site-header,
+body:not(.page-home) .site-header,
+.site-header.header-light {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+body.page-inner .site-header.is-scrolled,
+body:not(.page-home) .site-header.is-scrolled,
+.site-header.header-light.is-scrolled {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #E5E7EB;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+body.page-inner .nav-link,
+body:not(.page-home) .nav-link,
+.site-header.header-light .nav-link {
+  color: #1F2937;
+}
+
+body.page-inner .nav-link:hover,
+body.page-inner .nav-link.active,
+body:not(.page-home) .nav-link:hover,
+body:not(.page-home) .nav-link.active,
+.site-header.header-light .nav-link:hover,
+.site-header.header-light .nav-link.active {
+  color: var(--red);
+}
+
+body.page-inner .nav-dropdown-toggle svg,
+body:not(.page-home) .nav-dropdown-toggle svg,
+.site-header.header-light .nav-dropdown-toggle svg {
+  stroke: #1F2937;
+}
+
+body.page-inner .nav-dropdown:hover .nav-dropdown-toggle svg,
+body.page-inner .nav-dropdown-toggle:hover svg,
+body.page-inner .nav-link.active svg,
+body:not(.page-home) .nav-dropdown:hover .nav-dropdown-toggle svg,
+body:not(.page-home) .nav-dropdown-toggle:hover svg,
+body:not(.page-home) .nav-link.active svg,
+.site-header.header-light .nav-dropdown:hover .nav-dropdown-toggle svg,
+.site-header.header-light .nav-dropdown-toggle:hover svg,
+.site-header.header-light .nav-link.active svg {
+  stroke: var(--red);
+}
+
+body.page-inner .hamburger span,
+body:not(.page-home) .hamburger span,
+.site-header.header-light .hamburger span {
+  background: #1F2937;
+}
+
+body.page-inner .hamburger.is-open span,
+body:not(.page-home) .hamburger.is-open span,
+.site-header.header-light .hamburger.is-open span {
+  background: var(--red);
 }
 
 /* ---------- HERO SLIDER (Homepage — Pure Image-Only Framed Showcase) ---------- */
@@ -2754,6 +2852,13 @@ textarea.form-control {
     background: rgba(10, 13, 16, 0.95);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+  }
+
+  body.page-inner .site-header,
+  body:not(.page-home) .site-header,
+  .site-header.header-light {
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #E5E7EB;
   }
 
   .container {

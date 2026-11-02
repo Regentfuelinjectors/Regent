@@ -24,21 +24,44 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* ------------------------------------------------------------------------
-     2. STICKY HEADER SCROLL EFFECT
+     2. STICKY HEADER SCROLL EFFECT & PAGE TYPE DETECTION
      ------------------------------------------------------------------------ */
   window.initHeaderFeatures = function () {
-  var siteHeader = document.querySelector('.site-header');
-  if (siteHeader) {
-    var checkScroll = function () {
-      if (window.scrollY > 30) {
-        siteHeader.classList.add('is-scrolled');
-      } else {
-        siteHeader.classList.remove('is-scrolled');
+    var siteHeader = document.querySelector('.site-header');
+
+    // Page detection: Home page vs Inner pages
+    var currentPath = window.location.pathname.replace(/\/$/, '');
+    var currentFilename = currentPath.split('/').pop() || 'index.html';
+    var isProductSubpage = currentPath.indexOf('/products/') !== -1;
+    var isHomePage = (currentFilename === '' || currentFilename === '.' || currentFilename === 'index.html') && !isProductSubpage;
+
+    if (isHomePage) {
+      document.body.classList.add('page-home');
+      document.body.classList.remove('page-inner');
+      if (siteHeader) {
+        siteHeader.classList.remove('header-light');
+        siteHeader.classList.add('header-transparent');
       }
-    };
-    window.addEventListener('scroll', checkScroll, { passive: true });
-    checkScroll();
-  }
+    } else {
+      document.body.classList.add('page-inner');
+      document.body.classList.remove('page-home');
+      if (siteHeader) {
+        siteHeader.classList.add('header-light');
+        siteHeader.classList.remove('header-transparent');
+      }
+    }
+
+    if (siteHeader) {
+      var checkScroll = function () {
+        if (window.scrollY > 30) {
+          siteHeader.classList.add('is-scrolled');
+        } else {
+          siteHeader.classList.remove('is-scrolled');
+        }
+      };
+      window.addEventListener('scroll', checkScroll, { passive: true });
+      checkScroll();
+    }
 
   /* ------------------------------------------------------------------------
      3. MOBILE NAVIGATION DRAWER
