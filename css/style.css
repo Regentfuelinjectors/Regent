@@ -4327,10 +4327,66 @@ body:not(.page-home) .hamburger.is-open span,
   gap: 0.4rem;
 }
 
+.home-why-service-section {
+  padding: 72px 0 80px;
+}
+
+.home-why-service-section .services-page-container {
+  max-width: 96%;
+  padding: 0 20px;
+}
+
+@media (min-width: 1600px) {
+  .home-why-service-section .services-page-container {
+    max-width: 1720px;
+    padding: 0 24px;
+  }
+}
+
+.home-why-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
 @media (max-width: 992px) {
   .services-symptoms-layout {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-why-section,
+  .home-why-service-section {
+    padding: 48px 0 56px;
+  }
+
+  .services-why-banner {
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .services-visual-card {
+    padding: 1.25rem;
+  }
+
+  .services-visual-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .services-visual-labels {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .home-why-actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
